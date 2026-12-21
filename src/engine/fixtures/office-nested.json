@@ -1,0 +1,22 @@
+[
+ {
+  "id": 1,
+  "name": "Asha",
+  "address": {
+   "city": "Delhi",
+   "pin": "110001"
+  },
+  "tags": [
+   "new",
+   "vip"
+  ]
+ },
+ {
+  "id": 2,
+  "name": "Ben",
+  "address": {
+   "city": "London"
+  },
+  "phone": "+44 20 0000"
+ }
+]

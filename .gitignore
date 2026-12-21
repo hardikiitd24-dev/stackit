@@ -1,0 +1,25 @@
+# rebuilt by npm install / npx expo install
+node_modules/
+# rebuilt by the build commands (npm run publish:site and the vite configs)
+dist/
+dist-board/
+dist-demos/
+dist-engine/
+dist-engine-out/
+# Translate's language files, 1.3 GB: too big for GitHub. Get them back with
+#   node scripts/get-languages.mjs
+# (the same files are also on the live site under /models/)
+public/models/
+# tool caches and your Cloudflare sign-in
+.wrangler/
+mobile/.expo/
+mobile/.git-expo-initial/
+.DS_Store
+*.log
+.env*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+.claude/settings.local.json

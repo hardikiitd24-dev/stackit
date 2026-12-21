@@ -1,0 +1,490 @@
+{
+ "format": "taste-look/1",
+ "kind": "software",
+ "views": [
+  {
+   "height": 900,
+   "width": 1440,
+   "reduced": false,
+   "scroll": 2954,
+   "firstBytes": 4649274,
+   "samples": 17,
+   "shape": {
+    "type": [
+     64,
+     700,
+     105,
+     -35
+    ],
+    "fill": [
+     11,
+     95,
+     84
+    ],
+    "bands": [
+     80,
+     979,
+     2339,
+     2735,
+     3145
+    ],
+    "menu": [
+     [
+      11,
+      2,
+      8,
+      4
+     ],
+     [
+      62,
+      3,
+      3,
+      3
+     ],
+     [
+      67,
+      3,
+      5,
+      3
+     ],
+     [
+      74,
+      3,
+      5,
+      3
+     ],
+     [
+      81,
+      2,
+      8,
+      4
+     ]
+    ],
+    "heading": [
+     19,
+     16,
+     61,
+     15
+    ],
+    "media": [
+     19,
+     43,
+     61,
+     48
+    ],
+    "action": [
+     19,
+     43,
+     61,
+     48
+    ],
+    "rhythm": [
+     97,
+     151,
+     44,
+     46,
+     59
+    ],
+    "tones": [
+     30,
+     28,
+     27,
+     27,
+     28,
+     29,
+     30,
+     29,
+     27,
+     27,
+     29,
+     30,
+     30,
+     31,
+     29,
+     29,
+     31,
+     30,
+     30,
+     30,
+     30,
+     30,
+     30,
+     30
+    ],
+    "accent": null
+   },
+   "controls": 33,
+   "findings": [
+    {
+     "level": "review",
+     "code": "depth",
+     "where": "page",
+     "what": "Fewer than eight likely sections. Count each form, gallery or comparison once. Exclude credits. Which question is unanswered?"
+    },
+    {
+     "level": "review",
+     "code": "weight",
+     "where": "page",
+     "what": "4.6 MB measured. Defer secondary media. Use srcset and open originals on demand."
+    },
+    {
+     "level": "review",
+     "code": "scattered-copy",
+     "where": "#top > section:nth-of-type(1)",
+     "what": "10 small text groups spread across the opening. Use one paragraph by the title. Move labels to the next view."
+    }
+   ],
+   "counts": {
+    "depth": 1,
+    "weight": 1,
+    "scattered-copy": 1
+   },
+   "inspectMs": 663,
+   "image": "desktop.jpg",
+   "frames": [
+    0,
+    422,
+    844,
+    1266,
+    1688,
+    2110,
+    2532,
+    2954
+   ],
+   "elapsedMs": 2125
+  },
+  {
+   "height": 844,
+   "width": 390,
+   "reduced": false,
+   "scroll": 6487,
+   "firstBytes": 3960104,
+   "samples": 13,
+   "shape": {
+    "type": [
+     32,
+     700,
+     105,
+     -30
+    ],
+    "fill": [
+     11,
+     95,
+     84
+    ],
+    "bands": [
+     80,
+     1003,
+     5415,
+     5996,
+     6569
+    ],
+    "heading": [
+     12,
+     13,
+     76,
+     12
+    ],
+    "media": [
+     12,
+     40,
+     76,
+     60
+    ],
+    "action": [
+     12,
+     40,
+     76,
+     60
+    ],
+    "rhythm": [
+     106,
+     523,
+     69,
+     68,
+     59
+    ]
+   },
+   "controls": 30,
+   "findings": [
+    {
+     "level": "review",
+     "code": "headline",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > h1:nth-of-type(1)",
+     "what": "3 lines. Aim for two at most. Try more width, a new break or a smaller readable size. Keep the subject, verb and conditions. Fit the place, date or price beside the heading."
+    },
+    {
+     "level": "review",
+     "code": "depth",
+     "where": "page",
+     "what": "Fewer than eight likely sections. Count each form, gallery or comparison once. Exclude credits. Which question is unanswered?"
+    },
+    {
+     "level": "review",
+     "code": "scattered-copy",
+     "where": "#top > section:nth-of-type(1)",
+     "what": "8 small text groups spread across the opening. Use one paragraph by the title. Move labels to the next view."
+    }
+   ],
+   "counts": {
+    "headline": 1,
+    "depth": 1,
+    "scattered-copy": 1
+   },
+   "inspectMs": 189,
+   "image": "phone.jpg",
+   "frames": [
+    0,
+    590,
+    1179,
+    1769,
+    2359,
+    2949,
+    3538,
+    4128,
+    4718,
+    5308,
+    5897,
+    6487
+   ],
+   "elapsedMs": 2790
+  },
+  {
+   "height": 768,
+   "width": 1024,
+   "reduced": false,
+   "scroll": 3430,
+   "firstBytes": 3960104,
+   "samples": 16,
+   "shape": {
+    "type": [
+     51,
+     700,
+     105,
+     -35
+    ],
+    "fill": [
+     11,
+     95,
+     84
+    ],
+    "menu": [
+     [
+      3,
+      3,
+      12,
+      4
+     ],
+     [
+      59,
+      3,
+      4,
+      3
+     ],
+     [
+      65,
+      3,
+      7,
+      3
+     ],
+     [
+      75,
+      3,
+      7,
+      3
+     ],
+     [
+      85,
+      2,
+      12,
+      5
+     ]
+    ],
+    "heading": [
+     8,
+     17,
+     85,
+     14
+    ],
+    "media": [
+     8,
+     44,
+     85,
+     55
+    ],
+    "action": [
+     8,
+     44,
+     85,
+     55
+    ],
+    "rhythm": [
+     104,
+     223,
+     59,
+     56,
+     68
+    ]
+   },
+   "controls": 33,
+   "findings": [
+    {
+     "level": "review",
+     "code": "scattered-copy",
+     "where": "#top > section:nth-of-type(1)",
+     "what": "8 small text groups spread across the opening. Use one paragraph by the title. Move labels to the next view."
+    }
+   ],
+   "counts": {
+    "scattered-copy": 1
+   },
+   "inspectMs": 171,
+   "image": "1024x768.jpg",
+   "elapsedMs": 214
+  },
+  {
+   "height": 1024,
+   "width": 768,
+   "reduced": false,
+   "scroll": 3889,
+   "firstBytes": 3960104,
+   "samples": 16,
+   "shape": {
+    "type": [
+     38,
+     700,
+     105,
+     -35
+    ],
+    "fill": [
+     11,
+     95,
+     84
+    ],
+    "heading": [
+     9,
+     11,
+     83,
+     8
+    ],
+    "media": [
+     9,
+     29,
+     83,
+     40
+    ],
+    "action": [
+     9,
+     29,
+     83,
+     40
+    ],
+    "rhythm": [
+     71,
+     237,
+     49,
+     44,
+     50
+    ]
+   },
+   "controls": 30,
+   "findings": [
+    {
+     "level": "review",
+     "code": "scattered-copy",
+     "where": "#top > section:nth-of-type(1)",
+     "what": "10 small text groups spread across the opening. Use one paragraph by the title. Move labels to the next view."
+    }
+   ],
+   "counts": {
+    "scattered-copy": 1
+   },
+   "inspectMs": 176,
+   "image": "768x1024.jpg",
+   "elapsedMs": 256
+  },
+  {
+   "height": 720,
+   "width": 320,
+   "reduced": true,
+   "scroll": 7061,
+   "firstBytes": 3960104,
+   "samples": 43,
+   "shape": {
+    "type": [
+     28,
+     700,
+     105,
+     -30
+    ],
+    "fill": [
+     11,
+     95,
+     84
+    ],
+    "heading": [
+     14,
+     15,
+     71,
+     16
+    ],
+    "media": [
+     14,
+     53,
+     71,
+     74
+    ],
+    "action": [
+     14,
+     53,
+     71,
+     74
+    ],
+    "rhythm": [
+     135,
+     640,
+     96,
+     90,
+     70
+    ]
+   },
+   "controls": 30,
+   "findings": [
+    {
+     "level": "review",
+     "code": "headline",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > h1:nth-of-type(1)",
+     "what": "4 lines. Aim for two at most. Try more width, a new break or a smaller readable size. Keep the subject, verb and conditions. Fit the place, date or price beside the heading."
+    }
+   ],
+   "counts": {
+    "headline": 1
+   },
+   "inspectMs": 183,
+   "image": "320x720.jpg",
+   "reflow": [
+    {
+     "standard": 16,
+     "root": 16,
+     "extra": 0
+    },
+    {
+     "standard": 20,
+     "root": 20,
+     "extra": 0
+    },
+    {
+     "standard": 32,
+     "root": 32,
+     "extra": 0
+    }
+   ],
+   "elapsedMs": 407
+  }
+ ],
+ "readyMs": 645,
+ "sampledMs": 6438,
+ "elapsedMs": 6695,
+ "page": "page.jpg",
+ "overview": "overview.jpg"
+}

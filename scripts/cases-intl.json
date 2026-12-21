@@ -1,0 +1,10 @@
+[
+  {"id": "word-pdf", "files": ["intl-letter.docx"], "expect": {"files": 1, "ext": "pdf"}},
+  {"id": "excel-pdf", "files": ["intl-book.xlsx"], "expect": {"files": 1, "ext": "pdf"}},
+  {"id": "ppt-pdf", "files": ["intl-deck.pptx"], "expect": {"files": 1, "ext": "pdf"}},
+  {"id": "txt-pdf", "files": ["intl-notes.txt"], "expect": {"files": 1, "ext": "pdf"}},
+  {"id": "watermark", "files": ["sample.pdf"], "opts": {"text": "गोपनीय 机密"}, "expect": {"files": 1, "ext": "pdf"}},
+  {"id": "header-footer", "files": ["sample.pdf"], "opts": {"header": "عقد الإيجار 2026", "footer": "Конфиденциально · 社外秘"}, "expect": {"files": 1, "ext": "pdf"}},
+  {"id": "sign", "files": ["sample.pdf"], "opts": {"name": "अनन्या शर्मा"}, "expect": {"files": 1, "ext": "pdf"}},
+  {"id": "watermark", "files": ["sample.pdf"], "opts": {"text": "😀😀"}, "expect": {"fails": true, "errorIncludes": "can't draw"}}
+]

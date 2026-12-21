@@ -1,0 +1,15 @@
+/* Place in the heading or wordmark. Control the width from its parent. */
+.ts-cast { display: inline-block; vertical-align: middle; position: relative; width: 100%; }
+.ts-cast > img, .ts-cast > canvas { width: 100%; height: auto; margin: 0; }
+.ts-cast > img { display: block; }
+.ts-cast > span { position: absolute; width: 1px; height: 1px; overflow: hidden; white-space: nowrap; clip-path: inset(50%); }
+.ts-cast > canvas { height: 100%; position: absolute; inset: 0; pointer-events: none; }
+.ts-cast > canvas[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ts-cast > canvas { display: none; }
+}
+@media (forced-colors: active), print {
+  .ts-cast { display: inline; color: CanvasText; background: Canvas; }
+  .ts-cast > canvas, .ts-cast > img { display: none; }
+  .ts-cast > span { position: static; width: auto; height: auto; overflow: visible; white-space: normal; clip-path: none; }
+}

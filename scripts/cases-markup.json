@@ -1,0 +1,203 @@
+[
+ {
+  "id": "edit",
+  "files": [
+   "render-report.pdf",
+   "logo.png"
+  ],
+  "opts": {
+   "marks": "[{\"t\": \"box\", \"page\": 1, \"x\": 0.1, \"y\": 0.1, \"w\": 0.3, \"h\": 0.04}, {\"t\": \"text\", \"page\": 1, \"x\": 0.1, \"y\": 0.1, \"text\": \"Corrected: 1,450\\nनमस्ते · مرحبا · 你好\", \"size\": 12, \"color\": \"#c2362b\", \"bold\": true}, {\"t\": \"image\", \"page\": 1, \"x\": 0.6, \"y\": 0.05, \"w\": 0.25, \"file\": 1}]"
+  },
+  "expect": {
+   "files": 1,
+   "ext": "pdf"
+  }
+ },
+ {
+  "id": "edit",
+  "files": [
+   "pdf-rotated.pdf"
+  ],
+  "opts": {
+   "marks": "[{\"t\": \"text\", \"page\": 2, \"x\": 0.1, \"y\": 0.1, \"text\": \"Note on the turned page\", \"size\": 14}, {\"t\": \"box\", \"page\": 4, \"x\": 0.6, \"y\": 0.8, \"w\": 0.3, \"h\": 0.1, \"color\": \"#ffd84d\"}]"
+  },
+  "expect": {
+   "files": 1,
+   "ext": "pdf"
+  }
+ },
+ {
+  "id": "edit",
+  "files": [
+   "render-report.pdf"
+  ],
+  "opts": {
+   "marks": "[]"
+  },
+  "expect": {
+   "fails": true,
+   "errorIncludes": "first"
+  }
+ },
+ {
+  "id": "edit",
+  "files": [
+   "render-report.pdf"
+  ],
+  "opts": {
+   "marks": "[{\"t\": \"image\", \"page\": 1, \"x\": 0.1, \"y\": 0.1}]"
+  },
+  "expect": {
+   "fails": true,
+   "errorIncludes": "picture"
+  }
+ },
+ {
+  "id": "edit",
+  "files": [
+   "render-report.pdf"
+  ],
+  "opts": {
+   "marks": "[{\"t\": \"text\", \"page\": 1, \"x\": 0.1, \"y\": 0.1, \"text\": \"Party 🎉\"}]"
+  },
+  "expect": {
+   "fails": true,
+   "errorIncludes": "can't draw"
+  }
+ },
+ {
+  "id": "annotate",
+  "files": [
+   "render-report.pdf"
+  ],
+  "opts": {
+   "marks": "[{\"t\": \"highlight\", \"page\": 1, \"x\": 0.1, \"y\": 0.08, \"w\": 0.5, \"h\": 0.03}, {\"t\": \"underline\", \"page\": 1, \"x\": 0.1, \"y\": 0.2, \"w\": 0.4, \"h\": 0.025}, {\"t\": \"strike\", \"page\": 1, \"x\": 0.1, \"y\": 0.3, \"w\": 0.3, \"h\": 0.025}, {\"t\": \"note\", \"page\": 1, \"x\": 0.8, \"y\": 0.1, \"text\": \"Check this figure\"}, {\"t\": \"ink\", \"page\": 1, \"x\": 0, \"y\": 0, \"points\": [[0.2, 0.6], [0.3, 0.65], [0.4, 0.6], [0.5, 0.66]], \"color\": \"#2f5fb3\", \"size\": 2}]"
+  },
+  "expect": {
+   "files": 1,
+   "ext": "pdf"
+  }
+ },
+ {
+  "id": "annotate",
+  "files": [
+   "pdf-rotated.pdf"
+  ],
+  "opts": {
+   "marks": "[{\"t\": \"highlight\", \"page\": 2, \"x\": 0.1, \"y\": 0.1, \"w\": 0.4, \"h\": 0.05}, {\"t\": \"note\", \"page\": 4, \"x\": 0.1, \"y\": 0.1, \"text\": \"hi\"}]"
+  },
+  "expect": {
+   "files": 1,
+   "ext": "pdf"
+  }
+ },
+ {
+  "id": "annotate",
+  "files": [
+   "render-report.pdf"
+  ],
+  "opts": {
+   "marks": "[]"
+  },
+  "expect": {
+   "fails": true,
+   "errorIncludes": "first"
+  }
+ },
+ {
+  "id": "form-fields",
+  "files": [
+   "render-report.pdf"
+  ],
+  "opts": {
+   "find": false,
+   "marks": "[{\"t\": \"field-text\", \"page\": 1, \"x\": 0.1, \"y\": 0.8, \"w\": 0.4, \"h\": 0.03, \"name\": \"Your name\"}, {\"t\": \"field-check\", \"page\": 1, \"x\": 0.6, \"y\": 0.8}, {\"t\": \"field-date\", \"page\": 1, \"x\": 0.1, \"y\": 0.86, \"w\": 0.2, \"h\": 0.03}]"
+  },
+  "expect": {
+   "files": 1,
+   "ext": "pdf"
+  }
+ },
+ {
+  "id": "form-fields",
+  "files": [
+   "render-report.pdf"
+  ],
+  "opts": {
+   "find": true,
+   "marks": "[]"
+  },
+  "expect": {
+   "fails": true,
+   "errorIncludes": "No blanks"
+  }
+ },
+ {
+  "id": "form-fields",
+  "files": [
+   "blank-form.pdf"
+  ],
+  "opts": {
+   "find": true,
+   "marks": "[]"
+  },
+  "expect": {
+   "files": 1,
+   "ext": "pdf"
+  }
+ },
+ {
+  "id": "pdf-pdfa",
+  "files": [
+   "render-report.pdf"
+  ],
+  "expect": {
+   "files": 1,
+   "ext": "pdf"
+  }
+ },
+ {
+  "id": "pdf-pdfa",
+  "files": [
+   "sample.pdf"
+  ],
+  "expect": {
+   "files": 1,
+   "ext": "pdf"
+  }
+ },
+ {
+  "id": "pdf-pdfa",
+  "files": [
+   "pdf-form.pdf"
+  ],
+  "expect": {
+   "files": 1,
+   "ext": "pdf"
+  }
+ },
+ {
+  "id": "pdf-pdfa",
+  "files": [
+   "pdf-locked.pdf"
+  ],
+  "expect": {
+   "fails": true,
+   "errorIncludes": "password"
+  }
+ },
+ {
+  "id": "translate",
+  "files": [
+   "sample.pdf"
+  ],
+  "opts": {
+   "from": "en",
+   "to": "en"
+  },
+  "expect": {
+   "fails": true,
+   "errorIncludes": "two different"
+  }
+ }
+]

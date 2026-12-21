@@ -1,0 +1,114 @@
+[
+ {
+  "id": "translate",
+  "files": [
+   "render-report.pdf"
+  ],
+  "opts": {
+   "from": "en",
+   "to": "es"
+  },
+  "expect": {
+   "files": 1,
+   "ext": "pdf"
+  }
+ },
+ {
+  "id": "translate",
+  "files": [
+   "render-report.pdf"
+  ],
+  "opts": {
+   "from": "en",
+   "to": "hi"
+  },
+  "expect": {
+   "files": 1,
+   "ext": "pdf"
+  }
+ },
+ {
+  "id": "translate",
+  "files": [
+   "media-article.docx"
+  ],
+  "opts": {
+   "from": "en",
+   "to": "fr"
+  },
+  "expect": {
+   "files": 1,
+   "ext": "docx"
+  }
+ },
+ {
+  "id": "translate",
+  "files": [
+   "office-deck.pptx"
+  ],
+  "opts": {
+   "from": "en",
+   "to": "de"
+  },
+  "expect": {
+   "files": 1,
+   "ext": "pptx"
+  }
+ },
+ {
+  "id": "translate",
+  "files": [
+   "notes.txt"
+  ],
+  "opts": {
+   "from": "en",
+   "to": "es"
+  },
+  "expect": {
+   "files": 1,
+   "ext": "txt"
+  }
+ },
+ {
+  "id": "translate",
+  "files": [
+   "notes.txt"
+  ],
+  "opts": {
+   "from": "es",
+   "to": "fr"
+  },
+  "expect": {
+   "files": 1,
+   "ext": "txt"
+  }
+ },
+ {
+  "id": "translate",
+  "files": [
+   "notes.txt"
+  ],
+  "opts": {
+   "from": "nb",
+   "to": "es"
+  },
+  "expect": {
+   "files": 1,
+   "ext": "txt"
+  }
+ },
+ {
+  "id": "translate",
+  "files": [
+   "notes.txt"
+  ],
+  "opts": {
+   "from": "en",
+   "to": "vi"
+  },
+  "expect": {
+   "fails": true,
+   "errorIncludes": "isn't available yet"
+  }
+ }
+]

@@ -1,0 +1,11 @@
+This paragraph was copied out of a PDF, so every
+line ends early and some words are split with hyph-
+ens at the end of a line.
+
+
+
+A second paragraph starts here and also
+breaks in odd places.
+
+- a list item stays
+- on its own line

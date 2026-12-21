@@ -1,0 +1,9 @@
+apples
+Bananas
+apples
+  cherries  
+bananas
+
+Apples
+cherries
+dates
