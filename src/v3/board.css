@@ -772,3 +772,7 @@ button.pv__more { all: unset; cursor: pointer; }
 /* the words a tool page carries before the app starts */
 .seo { padding-block: 64px; max-width: 720px; }
 .seo h1 { font-size: 40px; margin: 0 0 14px; }
+
+/* search any tool for the file that is open: below the file, across both columns of it */
+.result__find { grid-column: 1 / -1; margin-top: 6px; }
+.result__find .finder { max-width: none; }

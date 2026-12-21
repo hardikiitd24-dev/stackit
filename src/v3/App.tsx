@@ -117,13 +117,15 @@ function describe(f: Reading, n: number) {
 }
 
 /* ---------------------------------------------------------------- tool search: every word must hit; names count most */
+// a word in the text starts with what was typed: "word" finds Word, not passWORD
+const begins = (text: string, w: string) => text.split(/[^a-z0-9]+/).some((x) => x.startsWith(w))
 function score(t: Tool, q: string) {
   const words = q.toLowerCase().split(/\s+/).filter(Boolean)
   const name = t.name.toLowerCase(), desc = `${t.desc} ${t.out}`.toLowerCase()
   const kinds = t.from.flatMap((k) => [KINDS[k].tag, KINDS[k].label, ...KINDS[k].ext]).join(' ').toLowerCase()
   let total = 0
   for (const w of words) {
-    const s = (name.startsWith(w) ? 5 : 0) + (name.includes(w) ? 3 : 0) + (kinds.includes(w) ? 2 : 0) + (desc.includes(w) ? 1 : 0)
+    const s = (name.startsWith(w) ? 5 : 0) + (begins(name, w) ? 3 : 0) + (begins(kinds, w) ? 2 : 0) + (begins(desc, w) ? 1 : 0)
     if (!s) return 0
     total += s
   }
@@ -300,12 +302,13 @@ function Hero({ choose, chooseKinds, reading, openTool, over }: { choose: (t?: s
   )
 }
 
-function Finder({ openTool, hint }: { openTool: (id: string) => void; hint?: string }) {
+function Finder({ openTool, hint, kind }: { openTool: (id: string) => void; hint?: string; kind?: Kind | null }) {
   const [q, setQ] = useState('')
+  const fit = (t: Tool) => (kind && t.from.includes(kind) ? 4 : 0) // tools that take the open file rank higher, below an exact name match
   const [open, setOpen] = useState(false)
   const [at, setAt] = useState(0)
   const field = useRef<HTMLInputElement>(null)
-  const found = useMemo(() => (q.trim() ? TOOLS.map((t) => [t, score(t, q)] as const).filter(([, s]) => s > 0).sort((a, b) => b[1] - a[1]).map(([t]) => t) : []), [q])
+  const found = useMemo(() => (q.trim() ? TOOLS.map((t) => [t, score(t, q)] as const).filter(([, s]) => s > 0).map(([t, s]) => [t, s + fit(t)] as const).sort((a, b) => b[1] - a[1]).map(([t]) => t) : []), [q, kind])
   const shown = found.slice(0, 6)
   useEffect(() => setAt(0), [q])
   useEffect(() => {
@@ -350,7 +353,7 @@ function Finder({ openTool, hint }: { openTool: (id: string) => void; hint?: str
 }
 
 /* ---------------------------------------------------------------- the board, with a file on it */
-function Result({ files, raw, sample, prefer, history, record, clear, choose, use }: { files: Reading[]; raw: File[]; sample: string | null; prefer: string | null; history: Record<string, number>; record: (k: string, id: string) => void; clear: () => void; choose: () => void; use: (files: File[], tool: string) => void }) {
+function Result({ files, raw, sample, prefer, history, record, clear, choose, use }: { files: Reading[]; raw: File[]; sample: string | null; prefer: string | null; history: Record<string, number>; record: (k: string, id: string) => void; clear: () => void; choose: (tool?: string | null) => void; use: (files: File[], tool: string) => void }) {
   const f = files[0]
   const ranked = useMemo(() => suggest(files, history), [files]) // ranked once per file
   const [chosen, setChosen] = useState<string | null>(prefer)
@@ -358,6 +361,14 @@ function Result({ files, raw, sample, prefer, history, record, clear, choose, us
   const lead: Pick | undefined = chosen ? ranked.find((p) => p.tool.id === chosen) ?? { tool: toolById(chosen), score: 0, why: '' } : undefined
   const list = (lead ? [lead, ...ranked.filter((p) => p.tool.id !== chosen)] : ranked).slice(0, 4)
   const top = list[0]
+  // a tool found in the search: if it takes this file, it becomes the top pick, ready to run; otherwise ask for a file it takes
+  const topRef = useRef<HTMLDivElement>(null)
+  const pickTool = (id: string) => {
+    if (f.kind && toolById(id).from.includes(f.kind)) {
+      setChosen(id)
+      requestAnimationFrame(() => topRef.current?.closest('.result__tools')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' }))
+    } else choose(id)
+  }
   const facts = [f.kind ? KINDS[f.kind].label : 'Unknown type', files.length > 1 ? `${files.length} files` : prettySize(f.size), f.pages ? `${f.pages} page${f.pages > 1 ? 's' : ''}` : null, f.pageSize, f.width ? `${f.width} × ${f.height}` : null, f.scanned || f.hasText === false ? 'Scanned' : null].filter(Boolean) as string[]
   return (
     <div className="result">
@@ -370,13 +381,16 @@ function Result({ files, raw, sample, prefer, history, record, clear, choose, us
           <h2>{describe(f, files.length)}</h2>
           <p className="result__name">{files.length > 1 ? `${f.name} and ${files.length - 1} more` : f.name}{sample ? ' (sample)' : ''}</p>
           <ul className="facts">{facts.map((x, i) => <motion.li key={x} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.12 + [0, 0.04, 0.07, 0.09, 0.11, 0.12][Math.min(i, 5)], duration: 0.32, ease: EASE }}>{x}</motion.li>)}</ul>
-          <div className="result__again"><button className="link" onClick={choose}>Choose another file</button><button className="iconbtn" onClick={clear} aria-label="Remove this file"><X size={16} /></button></div>
+          <div className="result__again"><button className="link" onClick={() => choose()}>Choose another file</button><button className="iconbtn" onClick={clear} aria-label="Remove this file"><X size={16} /></button></div>
+        </div>
+        <div className="result__find">
+          <Finder hint={files.length > 1 ? 'Find a tool for these files' : 'Find a tool for this file'} openTool={pickTool} kind={f.kind} />
         </div>
       </div>
       <div className="result__tools">
         <h3>Recommended for this file</h3>
         {top && (
-          <motion.div key={top.tool.id} className="pick pick--top" initial={{ opacity: 0, y: 14, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ type: 'spring', duration: 0.5, bounce: 0.18, delay: 0.1 }}>
+          <motion.div ref={topRef} key={top.tool.id} className="pick pick--top" initial={{ opacity: 0, y: 14, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ type: 'spring', duration: 0.5, bounce: 0.18, delay: 0.1 }}>
             <FileIcon kind={top.tool.from[0]} size={34} />
             <div className="pick__text">
               <strong>{blockFor(top.tool.id)?.name ?? top.tool.name}</strong>
